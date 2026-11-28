@@ -166,7 +166,7 @@ final class message_output_webpush_test extends \advanced_testcase {
     public function test_busy_push_service_keeps_the_browser_and_never_shows_the_address(): void {
         $this->resetAfterTest();
         $user = $this->getDataGenerator()->create_user();
-        $sub = $this->browser($user);
+        $this->browser($user);
         ['mock' => $mock] = $this->get_mocked_http_client();
         $mock->append(new Response(429, ['Retry-After' => '30']));
 
