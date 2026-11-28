@@ -13,7 +13,7 @@
         <FIELD NAME="p256dh" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="Browser public key, base64url"/>
         <FIELD NAME="auth" TYPE="char" LENGTH="40" NOTNULL="true" SEQUENCE="false" COMMENT="Browser auth secret, base64url"/>
         <FIELD NAME="acktoken" TYPE="char" LENGTH="32" NOTNULL="true" SEQUENCE="false" COMMENT="Secret the browser sends back when it shows a notification"/>
-        <FIELD NAME="label" TYPE="char" LENGTH="100" NOTNULL="true" DEFAULT="" SEQUENCE="false" COMMENT="Browser and system, for the user's list"/>
+        <FIELD NAME="label" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="Browser and system, for the user's list"/>
         <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="timeacked" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Last time the browser confirmed showing a notification"/>
         <FIELD NAME="pendingsince" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="First push not yet confirmed; 0 when none"/>
