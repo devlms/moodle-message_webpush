@@ -1,0 +1,105 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template message_webpush/browsers
+
+    The user's browsers page. Every state of "this browser" is in the page and the AMD module shows one,
+    so it reads right without JavaScript too.
+
+    Example context (json):
+    {
+        "ready": true,
+        "browsers": [{"id": 3, "label": "Firefox on Linux", "added": "28/11/26, 10:12", "confirmed": "28/11/26, 10:20",
+            "stale": false, "sesskey": "x", "action": "/message/output/webpush/devices.php"}],
+        "hasbrowsers": true,
+        "staledays": 3,
+        "preferencesurl": "/message/notificationpreferences.php"
+    }
+}}
+<div class="message_webpush-page">
+    <p>{{#str}} intro, message_webpush {{/str}}</p>
+
+    {{#off}}
+        <div class="alert alert-info">{{#str}} siteoff, message_webpush {{/str}}</div>
+    {{/off}}
+    {{#nokeys}}
+        <div class="alert alert-warning">{{#str}} nokeysuser, message_webpush {{/str}}</div>
+    {{/nokeys}}
+
+    {{#ready}}
+    <section class="mb-4" data-region="message_webpush-this" aria-labelledby="message_webpush-this-heading">
+        <h3 class="h5" id="message_webpush-this-heading">{{#str}} thisbrowser, message_webpush {{/str}}</h3>
+        <div aria-live="polite">
+            <p data-state="nojs">{{#str}} nojs, message_webpush {{/str}}</p>
+            <p data-state="unsupported" hidden>{{#str}} unsupported, message_webpush {{/str}}</p>
+            <p data-state="insecure" hidden>{{#str}} insecure, message_webpush {{/str}}</p>
+            <p data-state="denied" hidden>{{#str}} denied, message_webpush {{/str}}</p>
+            <p data-state="failed" hidden>{{#str}} failed, message_webpush {{/str}}</p>
+            <div data-state="off" hidden>
+                <p>{{#str}} thisoff, message_webpush {{/str}}</p>
+                <p class="text-muted">{{#str}} shareddevice, message_webpush {{/str}}</p>
+                <button type="button" class="btn btn-primary" data-action="turnon">{{#str}} turnon, message_webpush {{/str}}</button>
+            </div>
+            <div data-state="on" hidden>
+                <p>{{#str}} thison, message_webpush {{/str}}</p>
+                <button type="button" class="btn btn-secondary" data-action="turnoff">{{#str}} turnoff, message_webpush {{/str}}</button>
+            </div>
+        </div>
+    </section>
+    {{/ready}}
+
+    <section aria-labelledby="message_webpush-all-heading">
+        <h3 class="h5" id="message_webpush-all-heading">{{#str}} allbrowsers, message_webpush {{/str}}</h3>
+        {{^hasbrowsers}}
+            <p>{{#str}} nobrowsers, message_webpush {{/str}}</p>
+        {{/hasbrowsers}}
+        {{#hasbrowsers}}
+        <table class="table generaltable" id="message_webpush-browsers">
+            <caption class="message_webpush-sr">{{#str}} allbrowsers, message_webpush {{/str}}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}} browser, message_webpush {{/str}}</th>
+                    <th scope="col">{{#str}} turnedon, message_webpush {{/str}}</th>
+                    <th scope="col">{{#str}} lastconfirmed, message_webpush {{/str}}</th>
+                    <th scope="col"><span class="message_webpush-sr">{{#str}} actions {{/str}}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+            {{#browsers}}
+                <tr data-browser="{{id}}">
+                    <th scope="row">{{label}}</th>
+                    <td>{{added}}</td>
+                    <td>
+                        {{#confirmed}}{{confirmed}}{{/confirmed}}{{^confirmed}}{{#str}} notyet, message_webpush {{/str}}{{/confirmed}}
+                        {{#stale}}<br><span class="badge bg-warning text-dark">{{#str}} quiet, message_webpush, {{staledays}} {{/str}}</span>{{/stale}}
+                    </td>
+                    <td>
+                        <form method="post" action="{{action}}">
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <input type="hidden" name="remove" value="{{id}}">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">{{#str}} remove, message_webpush {{/str}}<span class="message_webpush-sr"> {{label}}</span></button>
+                        </form>
+                    </td>
+                </tr>
+            {{/browsers}}
+            </tbody>
+        </table>
+        <p class="text-muted">{{#str}} quiethelp, message_webpush, {{staledays}} {{/str}}</p>
+        {{/hasbrowsers}}
+    </section>
+    <p><a href="{{preferencesurl}}">{{#str}} backtopreferences, message_webpush {{/str}}</a></p>
+</div>

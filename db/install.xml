@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="message/output/webpush/db" VERSION="20261128" COMMENT="XMLDB file for Moodle message/output/webpush"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="message_webpush_subs" COMMENT="Browsers in which a user turned on notifications">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="endpoint" TYPE="text" NOTNULL="true" SEQUENCE="false" COMMENT="Push service address for this browser; a secret"/>
+        <FIELD NAME="endpointhash" TYPE="char" LENGTH="64" NOTNULL="true" SEQUENCE="false" COMMENT="SHA-256 of the endpoint, so one browser has one row"/>
+        <FIELD NAME="p256dh" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="Browser public key, base64url"/>
+        <FIELD NAME="auth" TYPE="char" LENGTH="40" NOTNULL="true" SEQUENCE="false" COMMENT="Browser auth secret, base64url"/>
+        <FIELD NAME="acktoken" TYPE="char" LENGTH="32" NOTNULL="true" SEQUENCE="false" COMMENT="Secret the browser sends back when it shows a notification"/>
+        <FIELD NAME="label" TYPE="char" LENGTH="100" NOTNULL="true" DEFAULT="" SEQUENCE="false" COMMENT="Browser and system, for the user's list"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timeacked" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Last time the browser confirmed showing a notification"/>
+        <FIELD NAME="pendingsince" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="First push not yet confirmed; 0 when none"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="endpointhash" UNIQUE="true" FIELDS="endpointhash"/>
+        <INDEX NAME="acktoken" UNIQUE="false" FIELDS="acktoken"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>
