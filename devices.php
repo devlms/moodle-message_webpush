@@ -81,6 +81,9 @@ if ($enabled && $public !== '') {
         $public,
         (new moodle_url('/message/output/webpush/sw.js'))->out(false),
         (new moodle_url('/message/output/webpush/'))->out(false),
+        // Which browsers the server has for this user: the page shows "on" only for those, so a browser
+        // someone else turned on (a shared computer) or one removed elsewhere reads "off".
+        array_values(array_map(fn($sub) => $sub->endpointhash, subscriptions::for_user($USER->id))),
     ]);
 }
 echo $OUTPUT->footer();

@@ -49,6 +49,17 @@ const label = () => {
 };
 
 /**
+ * SHA-256 of a push address, as hex, to compare with what the site saved.
+ *
+ * @param {string} endpoint
+ * @returns {Promise<string>}
+ */
+const hash = async(endpoint) => {
+    const digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(endpoint));
+    return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+};
+
+/**
  * Show one state of "this browser".
  *
  * @param {HTMLElement} root
@@ -66,8 +77,9 @@ const show = (root, state) => {
  * @param {string} publicKey the site's VAPID public key, base64url
  * @param {string} workerUrl the service worker script
  * @param {string} scope the service worker scope
+ * @param {string[]} saved SHA-256 (hex) of the push addresses saved for this user
  */
-export const init = async(publicKey, workerUrl, scope) => {
+export const init = async(publicKey, workerUrl, scope, saved) => {
     const root = document.querySelector('[data-region="message_webpush-this"]');
     if (!root) {
         return;
@@ -88,7 +100,10 @@ export const init = async(publicKey, workerUrl, scope) => {
         if (window.Notification.permission === 'denied') {
             show(root, 'denied');
         } else {
-            show(root, current ? 'on' : 'off');
+            // On only when the site has this browser for this user: the browser may still hold a subscription
+            // saved for someone else, or one removed from another device.
+            const mine = current && (saved || []).includes(await hash(current.endpoint));
+            show(root, mine ? 'on' : 'off');
         }
     } catch (e) {
         show(root, 'failed');
@@ -103,6 +118,7 @@ export const init = async(publicKey, workerUrl, scope) => {
                 show(root, permission === 'denied' ? 'denied' : 'off');
                 return;
             }
+            // Returns the browser's existing subscription if it has one, so saving it moves it to this user.
             const subscription = await registration.pushManager.subscribe({
                 userVisibleOnly: true,
                 applicationServerKey: bytes(publicKey),

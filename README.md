@@ -10,7 +10,7 @@ Sends Moodle notifications (graded work, forum posts, due dates, anything Moodle
 
 ## Good to know
 
-- **Tested in real browsers:** Firefox (through Mozilla's push service) and Google Chrome (through Google's), on Linux, against Moodle 5.3: subscribe, encrypted push, notification shown, confirmation back to Moodle. The encryption also matches the RFC 8291 example byte for byte. Edge and Safari use the same standard but have not been tried yet.
+- **Tested in real browsers:** Firefox (through Mozilla's push service) and Google Chrome (through Google's), automated on Linux against Moodle 5.3: turn on, encrypted push, the notification shown with the right title and text, confirmation back to Moodle, and a second person turning it on in the same browser. Clicking a notification to open Moodle has not been tried in a real browser yet. The encryption also matches the RFC 8291 example byte for byte. Edge and Safari use the same standard but have not been tried yet.
 - **Not on iPhone or iPad yet.** Apple only allows web push for sites added to the Home Screen as a web app, which Moodle does not set up.
 - **The site needs HTTPS.** Browsers only allow notifications on secure sites.
 - **Private by design.** Each notification is encrypted for that one browser. The push service (Google, Mozilla, Microsoft or Apple) passes it on but cannot read it. The site only sends to the push services of the major browsers (list from github.com/pushpad/known-push-services and Apple's documentation); admins can add others. The browser's push address is never shown or logged.
