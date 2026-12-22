@@ -20,6 +20,8 @@ use core_external\external_api;
 use message_webpush\local\crypto;
 use message_webpush\local\subscriptions;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_webpush\external\subscribe::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_webpush\external\unsubscribe::class)]
 /**
  * Tests for the web services the browsers page calls.
  *

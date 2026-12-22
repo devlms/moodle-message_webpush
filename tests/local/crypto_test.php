@@ -16,6 +16,7 @@
 
 namespace message_webpush\local;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_webpush\local\crypto::class)]
 /**
  * Tests for the Web Push encryption (RFC 8291) and VAPID (RFC 8292) code.
  *

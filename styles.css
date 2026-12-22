@@ -9,3 +9,52 @@
     white-space: nowrap;
     border: 0;
 }
+
+/* Phones: every row reads as a card, so no column or button is cut off. */
+@media (max-width: 767.98px) {
+    .message_webpush-table,
+    .message_webpush-table tbody,
+    .message_webpush-table tr,
+    .message_webpush-table tbody th,
+    .message_webpush-table tbody td {
+        display: block;
+        width: 100%;
+    }
+
+    .message_webpush-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .message_webpush-table tbody tr {
+        padding: .75rem .5rem;
+        border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    }
+
+    .message_webpush-table tbody th,
+    .message_webpush-table tbody td {
+        padding: .2rem 0;
+        border: 0;
+        background: none;
+        text-align: start;
+        white-space: normal;
+    }
+
+    .message_webpush-table tbody td[data-label] {
+        display: grid;
+        grid-template-columns: 8.5rem minmax(0, 1fr);
+        gap: .75rem;
+        align-items: baseline;
+        justify-items: start;
+    }
+
+    .message_webpush-table tbody td[data-label]::before {
+        content: attr(data-label);
+        color: var(--bs-secondary-color, #5b6269);
+        font-size: .875rem;
+        font-weight: 400;
+    }
+}

@@ -25,6 +25,8 @@ defined('MOODLE_INTERNAL') || die();
 global $CFG;
 require_once($CFG->dirroot . '/message/output/webpush/message_output_webpush.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_output_webpush::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_webpush\local\sender::class)]
 /**
  * Tests for the browser push message output.
  *

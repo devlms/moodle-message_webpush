@@ -24,6 +24,7 @@ use message_webpush\local\crypto;
 use message_webpush\local\subscriptions;
 use message_webpush\privacy\provider;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_webpush\privacy\provider::class)]
 /**
  * Privacy provider tests.
  *

@@ -68,26 +68,28 @@
             <p>{{#str}} nobrowsers, message_webpush {{/str}}</p>
         {{/hasbrowsers}}
         {{#hasbrowsers}}
-        <table class="table generaltable" id="message_webpush-browsers">
+        <table role="table" class="table generaltable message_webpush-table" id="message_webpush-browsers">
             <caption class="message_webpush-sr">{{#str}} allbrowsers, message_webpush {{/str}}</caption>
-            <thead>
-                <tr>
-                    <th scope="col">{{#str}} browser, message_webpush {{/str}}</th>
-                    <th scope="col">{{#str}} turnedon, message_webpush {{/str}}</th>
-                    <th scope="col">{{#str}} lastconfirmed, message_webpush {{/str}}</th>
-                    <th scope="col"><span class="message_webpush-sr">{{#str}} actions {{/str}}</span></th>
+            <thead role="rowgroup">
+                <tr role="row">
+                    <th scope="col" role="columnheader">{{#str}} browser, message_webpush {{/str}}</th>
+                    <th scope="col" role="columnheader">{{#str}} turnedon, message_webpush {{/str}}</th>
+                    <th scope="col" role="columnheader">{{#str}} lastconfirmed, message_webpush {{/str}}</th>
+                    <th scope="col" role="columnheader"><span class="message_webpush-sr">{{#str}} actions {{/str}}</span></th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
             {{#browsers}}
-                <tr data-browser="{{id}}">
-                    <th scope="row">{{label}}</th>
-                    <td>{{added}}</td>
-                    <td>
-                        {{#confirmed}}{{confirmed}}{{/confirmed}}{{^confirmed}}{{#str}} notyet, message_webpush {{/str}}{{/confirmed}}
-                        {{#stale}}<br><span class="badge bg-warning text-dark">{{#str}} quiet, message_webpush, {{staledays}} {{/str}}</span>{{/stale}}
+                <tr role="row" data-browser="{{id}}">
+                    <th scope="row" role="rowheader">{{label}}</th>
+                    <td role="cell" data-label="{{#str}}turnedon, message_webpush{{/str}}">{{added}}</td>
+                    <td role="cell" data-label="{{#str}}lastconfirmed, message_webpush{{/str}}">
+                        <div>
+                            {{#confirmed}}{{confirmed}}{{/confirmed}}{{^confirmed}}{{#str}} notyet, message_webpush {{/str}}{{/confirmed}}
+                            {{#stale}}<br><span class="badge bg-warning text-dark">{{#str}} quiet, message_webpush, {{staledays}} {{/str}}</span>{{/stale}}
+                        </div>
                     </td>
-                    <td>
+                    <td role="cell">
                         <form method="post" action="{{action}}">
                             <input type="hidden" name="sesskey" value="{{sesskey}}">
                             <input type="hidden" name="remove" value="{{id}}">

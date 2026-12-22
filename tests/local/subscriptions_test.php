@@ -16,6 +16,8 @@
 
 namespace message_webpush\local;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_webpush\local\subscriptions::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_webpush\local\hosts::class)]
 /**
  * Tests for storing browser subscriptions.
  *
@@ -68,6 +70,7 @@ final class subscriptions_test extends \advanced_testcase {
         ];
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('known_endpoints')]
     /**
      * Each known push service passes the check.
      *
@@ -79,6 +82,7 @@ final class subscriptions_test extends \advanced_testcase {
         $this->assertTrue(hosts::allowed($endpoint));
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('refused_endpoints')]
     /**
      * Each other address fails the check and is never stored.
      *

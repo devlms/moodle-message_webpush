@@ -19,6 +19,7 @@ namespace message_webpush;
 use message_webpush\local\crypto;
 use message_webpush\local\subscriptions;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_webpush\local\subscriptions::class)]
 /**
  * Tests for the confirmation the service worker sends back.
  *
